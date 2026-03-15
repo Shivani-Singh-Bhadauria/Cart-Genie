@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.python_packages/
+node_modules/
+.next/
+.test-dist/
+*.pyc
+*.log
+.env

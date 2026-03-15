@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buying Assistant</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Free-api decision confidence</p>
+        <h1>Shop fewer tabs. Decide with receipts.</h1>
+        <p class="hero-copy">
+          Search product listings from free public APIs, select the listings that look close, and turn noisy shopping choices
+          into two explainable recommendations: <strong>Best Overall</strong> and
+          <strong>Best Price</strong>.
+        </p>
+      </section>
+
+      <section class="dashboard">
+        <section class="panel controls">
+          <h2>Search and compare</h2>
+          <p class="section-copy" id="search-copy">
+            Search catalog data, pick the listings that matter, then collapse the noise into two
+            explainable decisions.
+          </p>
+
+          <form id="search-form">
+            <div class="search-grid">
+              <label class="field">
+                <span>Search</span>
+                <input id="query" name="query" value="smartphone" required />
+              </label>
+
+              <label class="field">
+                <span>Category</span>
+                <select id="category" name="category">
+                  <option value="All">All</option>
+                  <option value="Electronics">Electronics</option>
+                  <option value="Home">Home</option>
+                  <option value="Fashion">Fashion</option>
+                  <option value="Beauty">Beauty</option>
+                  <option value="Groceries">Groceries</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Min</span>
+                <input id="min-price" name="min-price" type="number" placeholder="50" />
+              </label>
+
+              <label class="field">
+                <span>Max</span>
+                <input id="max-price" name="max-price" type="number" placeholder="400" />
+              </label>
+            </div>
+
+            <div class="actions">
+              <button class="primary-button" type="submit" id="search-button">Find listings</button>
+              <button class="ghost-button" type="button" id="example-button">Load example query</button>
+            </div>
+
+            <div class="helper-row">
+              <label class="pill">
+                <input type="checkbox" id="use-mock" />
+                <span>Use mock provider</span>
+              </label>
+              <span class="pill" id="selected-count">Selected: 0</span>
+            </div>
+          </form>
+
+          <section class="settings-panel">
+            <h3>Live settings</h3>
+            <p class="section-copy compact" id="settings-copy">
+              Live catalog fetch uses free public APIs and does not need a key. Add an OpenAI key only if you want AI-generated explanation text.
+            </p>
+
+            <div class="search-grid settings-grid">
+              <label class="field">
+                <span>OpenAI API key</span>
+                <input id="openai-api-key" name="openai-api-key" type="password" placeholder="sk-..." autocomplete="off" />
+              </label>
+
+              <label class="field">
+                <span>Explanation model</span>
+                <input id="openai-model" name="openai-model" value="gpt-4.1-mini" />
+              </label>
+            </div>
+
+            <div class="actions">
+              <button class="ghost-button" type="button" id="save-settings-button">Save live settings</button>
+              <button class="ghost-button" type="button" id="clear-key-button">Clear saved key</button>
+            </div>
+          </section>
+
+          <p class="status" id="status"></p>
+
+          <section id="results-list" class="results-list"></section>
+
+          <section id="compare-panel" class="compare-panel hidden">
+            <label>
+              <input type="checkbox" id="include-variations" />
+              <span>Pull sibling variants when available</span>
+            </label>
+            <button class="primary-button" type="button" id="compare-button">Compare selected listings</button>
+          </section>
+        </section>
+
+        <section class="panel panel-strong results">
+          <h2>Decision output</h2>
+          <p class="section-copy">
+            Deterministic ranking decides the winners. The explanation layer only translates the score
+            breakdown into shopper-friendly language.
+          </p>
+          <p class="section-copy compact" id="explanation-copy">
+            Explanation mode will appear here after you compare listings.
+          </p>
+
+          <section id="decision-output" class="empty-state">
+            <h3>Two explainable outputs will appear here.</h3>
+            <p>
+              Search for a product, select a few close contenders, and this panel will show the winning
+              listing for value and the winning listing for total confidence.
+            </p>
+          </section>
+
+          <section id="recent-runs" class="recent-runs hidden">
+            <h3>Recent runs</h3>
+            <div id="recent-list" class="recent-list"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
